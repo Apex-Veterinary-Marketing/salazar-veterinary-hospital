@@ -20,6 +20,8 @@ export interface SiteInfo {
   // src/lib/utils/phone.ts, never by hand (check:links enforces one number).
   phoneNumber?: string;
   callTrackingNumber?: string; // e.g. "+18635914728" — dialed, never displayed
+  // Wrong numbers in ported markup whose link text shows the practice line; rewritten to the tracking number.
+  ownNumberAliases?: string[];
   email?: string;
   address?: string; // street line — see showStreetAddress
   addressLine2?: string; // "City, ST 00000"
@@ -80,32 +82,33 @@ export interface SiteInfo {
 // so components/pages have something real to render while the skeleton is
 // being built and reviewed.
 export const siteInfo: SiteInfo = {
-  practiceName: "[Practice Name]",
-  phoneNumber: "(000) 000-0000",
-  email: "hello@example.com",
-  address: "123 Main St",
-  addressLine2: "[City, ST 00000]",
-  bookingUrl: "/appointment-request",
-  bookingLabel: "Book Now",
-  cityState: "[City, ST]",
-  hours: "<p>Mon&ndash;Fri: 8am&ndash;6pm<br>Sat: 9am&ndash;1pm<br>Sun: Closed</p>",
-  // Exactly 160 characters — replace during client intake with real copy.
-  footerAbout:
-    "[Practice Name] provides compassionate, high-quality veterinary care for dogs, cats, and other companion animals throughout [City, ST] and the surrounding area.",
-  // Example values — replace during client intake. Kept non-empty (same
-  // reasoning as the other placeholder fields above) so ReputationWidget's
-  // "leave a public review" stage actually has links to render instead of
-  // silently filtering all three out.
-  googleReviewsLink: "https://g.page/r/example/review",
-  facebookReviewsLink: "https://www.facebook.com/example/reviews",
-  yelpReviewLink: "https://www.yelp.com/biz/example",
-  googleRating: 4.8, // example value — matches the real V2 export's placeholder rating
-  googleReviewCount: 120, // example value only, not sourced from anywhere real
-  url: "https://example.com", // REPLACE with the real domain before launch — see the field comment above
-  // Placeholder mark + wordmark (scripts/generate-logo-placeholders.mjs) —
-  // proves Header's crossfade renders end-to-end. REPLACE both with the
-  // client's real logo files before launch (same public/ paths, or update
-  // these to point at new ones).
-  logoWhite: "/logo-white.svg",
-  logoColor: "/logo-color.svg",
+  // From the live Webflow site (salazarveterinaryhospital.com) — footer, contact page and location section.
+  practiceName: "Salazar Veterinary Hospital",
+  phoneNumber: "(407) 807-6611", // no call tracking on the live site: its tel: links dial this number
+  // Live links whose text shows the practice line but whose href is wrong (/emergency-service-copy dials
+  // +13213847671; two posts use the placeholder tel:+trackingnumber, one tel:+1) — they dial the practice here.
+  ownNumberAliases: ["+13213847671", "+trackingnumber", "+1"],
+  address: "111 Gatlin Ave",
+  addressLine2: "Orlando, FL 32806",
+  addressLocality: "Orlando",
+  addressRegion: "FL",
+  postalCode: "32806",
+  addressLink: "https://www.google.com/maps/place/Salazar+Veterinary+Hospital/@28.4944063,-81.3732802,15z/data=!4m2!3m1!1s0x0:0x7863f08050b9c9ff?sa=X&ved=2ahUKEwjLw5OovPPrAhU0gnIEHY6PCSUQ_BIwCnoECBgQCA",
+  mobileVet: false,
+  showStreetAddress: true,
+  serviceAreaOfCoverage: "Orlando",
+  bookingUrl: "/contact-us",
+  bookingLabel: "Contact Us",
+  cityState: "Orlando, FL",
+  businessSchemaType: "VeterinaryCare",
+  businessDescription: "Salazar Veterinary Hospital is a family owned and operated veterinary hospital in Orlando, Florida.",
+  hours: "<p>Mon - Friday: 8:00 am - 6:00 pm<br>Sat - Sun: Closed</p>",
+  openingHoursSpecification: [
+    { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
+  ],
+  googleReviewsLink: "https://search.google.com/local/writereview?placeid=ChIJw6BjkEV754gR_8m5UIDwY3g",
+  footerAbout: "Salazar Veterinary Hospital is a family owned and operated veterinary hospital in Orlando, Florida.",
+  googleWidgetId: "ChIJw6BjkEV754gR_8m5UIDwY3g",
+  url: "https://salazarveterinaryhospital.com",
+  logoColor: "/images/site/5f655586bcc6c8289b22ff01_salazar-logo.svg",
 };

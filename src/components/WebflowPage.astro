@@ -1,0 +1,27 @@
+---
+// Renders one ported Webflow page (src/webflow/pages/*.html) with its exact live title and description.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getWebflowPage, prepare } from "../lib/webflow";
+import { getSiteInfo } from "../lib/data/site";
+
+interface Props { route: string; noindex?: boolean }
+const { route, noindex } = Astro.props;
+const { meta, html } = getWebflowPage(route);
+const site = await getSiteInfo();
+---
+
+<BaseLayout
+  title={meta.title}
+  titleTemplate="full"
+  description={meta.description}
+  wfPageId={meta.pageId}
+  headStyles={meta.headStyles}
+  pageCss={meta.pageCss}
+  chromeless={(meta as { chromeless?: boolean }).chromeless}
+  noFooter={(meta as { noFooter?: boolean }).noFooter || meta.footerInMain}
+  noNav={(meta as { noNav?: boolean }).noNav}
+  noindex={noindex}
+  breadcrumb={route === "/" ? false : undefined}
+>
+  <Fragment set:html={prepare(html, site, Astro.url.pathname)} />
+</BaseLayout>

@@ -1,0 +1,44 @@
+/* Site-wide custom code from the Webflow project settings (head code), ported as-is.
+   Values that the token contract treats as literals (colors, timings) are not used here. */
+
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-smooth: always;
+}
+
+.page-rt ul {
+  list-style-image: url('/images/site/5f6949d35082433c191b8eca_yarn.svg');
+}
+
+.page-rt ul {
+  padding-left: .5em;
+  list-style: none;
+}
+.page-rt ul li {
+  position: relative;
+  padding-left: 3em;
+  list-style: none;
+  vertical-align: top;
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.page-rt ul li:before {
+  content: url('/images/site/5f6949d37232f9dcd752edd2_bone.svg');
+  position: absolute;
+  top: 0.25em;
+  bottom: auto;
+  left: 0;
+  right: auto;
+  font-weight: bold;
+  font-size: 2em;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.page-rt ul li:nth-child(odd)::before {
+  content: url('/images/site/5f6949d35082433c191b8eca_yarn.svg');
+}
+
+/* Astro renders <main> around each page's sections; keep it out of the layout. */
+main#main-content { display: contents; }

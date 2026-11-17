@@ -111,6 +111,15 @@ const blog = defineCollection({
       sources: z.array(z.object({ text: z.string(), url: z.string().url() })).default([]),
       featured: z.boolean().default(false),
       monthLabel: z.string().optional(), // legacy display override for the date
+      bodyFormat: z.enum(["markdown", "html"]).default("markdown"), // "html" = imported Webflow rich text, rendered as-is
+      webflowCreatedOn: z.string().optional(),
+      webflowNoDate: z.boolean().optional(), // Webflow item had no Date field: the live post shows an empty date // Webflow item "Created On" (imported posts only)
+      webflowLastPublished: z.string().optional(), // Webflow item "Last Published" — the date the live post template shows
+      webflowThumbSrcset: z.string().optional(), // live post hero srcset (Webflow responsive variants), when the live page had one
+      webflowThumbSizes: z.string().optional(),
+      webflowThumbSrc: z.string().optional(), // live post hero image (public/images/blog), served exactly as Webflow did
+      webflowThumbEmpty: z.boolean().optional(), // live hero image field was empty (w-dyn-bind-empty)
+      webflowTitleHtml: z.string().optional(), // live h1 markup when it is not plain text
     }),
 });
 

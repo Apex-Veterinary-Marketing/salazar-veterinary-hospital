@@ -63,4 +63,6 @@ export default defineConfig({
   // sitemap() lists every route; singleSitemap turns that into /sitemap.xml,
   // which robots.txt (src/pages/robots.txt.ts) points to.
   integrations: [sitemap(), singleSitemap],
+  // Every Webflow URL is kept as-is (no redirects needed: the live site has no paginated lists).
+
 });

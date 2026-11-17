@@ -1,0 +1,14 @@
+---
+// Every static page of the live Webflow site, at its original URL (CMS item pages such as /services/… and /when-to-see-us/… are ported as static pages).
+import WebflowPage from "../components/WebflowPage.astro";
+import { staticWebflowRoutes } from "../lib/webflow";
+
+export function getStaticPaths() {
+  return staticWebflowRoutes()
+    .filter((r) => r !== "/" && r !== "/404")
+    .map((r) => ({ params: { wf: r.slice(1) } }));
+}
+const route = `/${Astro.params.wf}`;
+---
+
+<WebflowPage route={route} />

@@ -20,7 +20,9 @@ export function isPublished(post: CollectionEntry<"blog">, now = new Date()) {
 
 export async function getAllPosts() {
   const posts = await getCollection("blog", (post) => showScheduled || isPublished(post));
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  // Imported Webflow posts without a Date field sort by their Created On time, as on the old site.
+  const key = (p: CollectionEntry<"blog">) => (p.data.webflowCreatedOn ? Date.parse(p.data.webflowCreatedOn) : p.data.pubDate.valueOf());
+  return posts.sort((a, b) => key(b) - key(a));
 }
 export async function getPostBySlug(slug: string) {
   const post = await getEntry("blog", slug);
