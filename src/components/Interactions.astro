@@ -719,7 +719,9 @@ const data = JSON.stringify({ events: ix2.events, actionLists: ix2.actionLists }
     items.forEach((it, k) => {
       const t = document.createElement("div");
       t.className = "w-lightbox-item";
-      t.innerHTML = `<div class="w-lightbox-strip-thumbnail w-lightbox-thumbnail"><img class="w-lightbox-thumbnail-image" alt="" src="${it.url}"></div>`;
+      // thumbnails cover their square box like on Webflow (webflow.js sizes them with .w-lightbox-tall/-wide;
+      // here object-fit does it and the site's img max-width can't squash them)
+      t.innerHTML = `<div class="w-lightbox-strip-thumbnail w-lightbox-thumbnail"><img class="w-lightbox-thumbnail-image" alt="" src="${it.url}" style="width: 100%; height: 100%; object-fit: cover; max-width: none;"></div>`;
       t.addEventListener("click", () => show(k));
       strip.appendChild(t);
     });
@@ -828,4 +830,73 @@ const data = JSON.stringify({ events: ix2.events, actionLists: ix2.actionLists }
     sync();
   });
 
+</script>
+
+<script>
+  // User rule 2026-11-24 (all Webflow replicas): at the end of the scroll the footer's last line must be
+  // visible above the fixed mobile callbar (and any floating button sitting on it, e.g. the Ava chat).
+  // While the bar shows, the page's last painted block (the footer's own background, so it just grows)
+  // gets extra bottom padding: from the highest fixed bottom widget to the bottom of the screen + 12px.
+  (() => {
+    const painted = (el: HTMLElement) => { const cs = getComputedStyle(el); return cs.backgroundImage !== "none" || !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor); };
+    const inFlow = (el: HTMLElement) => {
+      if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|IFRAME|LINK)$/.test(el.tagName)) return false;
+      const cs = getComputedStyle(el);
+      return cs.display === "contents" || (!!el.offsetHeight && cs.position !== "fixed" && cs.position !== "absolute");
+    };
+    const lastIn = (root: Element): HTMLElement | null => {
+      for (const el of [...root.children].reverse() as HTMLElement[]) {
+        if (!inFlow(el)) continue;
+        if (getComputedStyle(el).display === "contents") { const inner = lastIn(el); if (inner) return inner; continue; }
+        return el;
+      }
+      return null;
+    };
+    // the last block of the page, then down into its last child while the block itself has no background
+    const target = () => {
+      let el = lastIn(document.body);
+      while (el && !painted(el)) { const c = lastIn(el); if (!c) break; el = c; }
+      return el;
+    };
+    const bar = () =>
+      [...document.querySelectorAll<HTMLElement>(".callbar, [class*='callbar']")].find((b) => {
+        const cs = getComputedStyle(b), r = b.getBoundingClientRect();
+        return cs.position === "fixed" && cs.display !== "none" && r.height > 0 && r.width >= innerWidth * 0.9 && Math.abs(r.bottom - innerHeight) < 2;
+      });
+    // highest top among the small fixed things parked at the bottom of the screen (bar, chat, estimator…)
+    const clearance = (b: HTMLElement) => {
+      let top = b.getBoundingClientRect().top;
+      for (const el of document.body.querySelectorAll<HTMLElement>("body > *, body > * > *")) {
+        if (getComputedStyle(el).position !== "fixed" || !el.offsetHeight) continue;
+        const r = el.getBoundingClientRect();
+        if (r.height < innerHeight * 0.4 && r.bottom > innerHeight - 220 && r.top < top) top = r.top;
+      }
+      return innerHeight - top + 12;
+    };
+    let padded: HTMLElement | null = null;
+    const apply = () => {
+      if (padded) { padded.style.paddingBottom = padded.dataset.callbarPad ?? ""; delete padded.dataset.callbarPad; padded = null; }
+      const b = bar(), el = b && target();
+      if (!b || !el) return;
+      // only what's missing: space already under the last line of text (footer padding) counts
+      let textBottom = -Infinity;
+      const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        if (!n.textContent!.trim() || !n.parentElement?.getClientRects().length) continue;
+        const r = document.createRange(); r.selectNodeContents(n);
+        const rb = r.getBoundingClientRect();
+        if (rb.height && rb.width && rb.bottom > textBottom) textBottom = rb.bottom;
+      }
+      const below = Number.isFinite(textBottom) ? el.getBoundingClientRect().bottom - textBottom : 0;
+      const extra = Math.ceil(clearance(b) - below);
+      if (extra <= 0) return;
+      el.dataset.callbarPad = el.style.paddingBottom;
+      el.style.paddingBottom = `${parseFloat(getComputedStyle(el).paddingBottom) + extra}px`;
+      padded = el;
+    };
+    addEventListener("load", () => { apply(); setTimeout(apply, 2500); }); // chat widgets mount late
+    let t = 0;
+    addEventListener("resize", () => { clearTimeout(t); t = setTimeout(apply, 150) as unknown as number; });
+    apply();
+  })();
 </script>
