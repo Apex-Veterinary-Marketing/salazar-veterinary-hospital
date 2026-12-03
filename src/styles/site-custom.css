@@ -42,3 +42,11 @@ html {
 
 /* Astro renders <main> around each page's sections; keep it out of the layout. */
 main#main-content { display: contents; }
+
+/* /contact-us: the dog illustration (.form-wrapper > .image, top -11.3em / -7.4em on phones) rose above the form
+   section and covered the end of the "Welcome to our veterinary clinic…" text (all widths up to ~1400px; live too).
+   Agency no-overlap rule (Jenifer 2026-12-03): the section's top padding always holds the illustration. */
+.form-section:has(> .w-container > .form-wrapper > .image) { padding-top: max(5%, 172px); }
+@media screen and (max-width: 479px) {
+  .form-section:has(> .w-container > .form-wrapper > .image) { padding-top: 118px; }
+}
