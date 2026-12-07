@@ -31,3 +31,6 @@ pnpm-debug.log*
 /client-docs/
 /*.docx
 /*.pdf
+
+# QA before/after snapshots
+dist-before/

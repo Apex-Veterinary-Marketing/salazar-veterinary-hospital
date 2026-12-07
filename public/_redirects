@@ -1,0 +1,24 @@
+# Permanent (301) redirects, served by Cloudflare Workers static assets before any page.
+# Generated 2026-12-07 from the Webflow site's 301 redirects (Site settings > Publishing) and the
+# Astro `redirects` in astro.config.mjs (which on their own only build meta-refresh pages).
+# Each old path is listed with and without the trailing slash.
+/services-2/dog-cat-teeth-cleanings /services-2/dentalcare/ 301
+/services-2/dog-cat-teeth-cleanings/ /services-2/dentalcare/ 301
+/services-2/digital-radiology /services-2/diagnostic-services/ 301
+/services-2/digital-radiology/ /services-2/diagnostic-services/ 301
+/services-2/pet-dermatologist /services-2/pet-dermatology-in-orlando/ 301
+/services-2/pet-dermatologist/ /services-2/pet-dermatology-in-orlando/ 301
+/request-appointment /contact-us/ 301
+/request-appointment/ /contact-us/ 301
+/services/dental-surgery /services-2/dentalcare/ 301
+/services/dental-surgery/ /services-2/dentalcare/ 301
+/about-us /team/ 301
+/about-us/ /team/ 301
+/story /our-story/ 301
+/story/ /our-story/ 301
+/contact /contact-us/ 301
+/contact/ /contact-us/ 301
+/emergency-service-copy-2 /services-2/pet-exams-near-me/ 301
+/emergency-service-copy-2/ /services-2/pet-exams-near-me/ 301
+/emergency-service-copy /services-2/emergency-vet-in-orlando/ 301
+/emergency-service-copy/ /services-2/emergency-vet-in-orlando/ 301

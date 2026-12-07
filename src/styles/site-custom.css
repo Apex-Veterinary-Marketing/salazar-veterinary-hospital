@@ -46,3 +46,7 @@ main#main-content { display: contents; }
 /* /contact-us: the dog illustration (.form-wrapper > .image) can reach the "Welcome…" text above it (live too);
    the text always paints above it (Jenifer 2026-12-03). */
 .generic-section:has(+ .form-section > .w-container > .form-wrapper > .image) .section-tagline { position: relative; z-index: 2; }
+
+/* QA 2026-12-07: one H1 per page. "What Is AAHA?" on /aaha-accreditation was a bare h1 in rich text;
+   it is now an h2 with the h1 size (base h1 38px/44px vs h2 32px/36px; margins are the same). */
+h2.qa-rt-h1 { font-size: 38px; line-height: 44px; }

@@ -32,9 +32,12 @@ const img =
 const isHtml = d.bodyFormat === "html";
 const body = isHtml ? withTrackingPhone(await unlinkScheduledArticles(post.body ?? ""), site) : "";
 const { Content } = await render(post);
+// QA: most post bodies open with their own H1, so the hero title steps down to a look-alike H2.
+const bodyHasH1 = /<h1[\s>]|^#\s/m.test(post.body ?? "");
 
 const html = prepare(
   postTemplate
+    .replace('<h1 class="hero-title-main">{{TITLE}}</h1>', bodyHasH1 ? '<h2 class="hero-title-main">{{TITLE}}</h2>' : '<h1 class="hero-title-main">{{TITLE}}</h1>')
     .replace("{{TITLE}}", d.webflowTitleHtml ?? esc(d.name))
     .replace("{{DATE}}", wfDate(d.pubDate))
     .replace("{{IMG}}", img),
