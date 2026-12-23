@@ -62,3 +62,8 @@ h2.qa-rt-h1 { font-size: 38px; line-height: 44px; }
   .form-section > .container.container-narrow { width: calc(100% - 20px); max-width: none; padding-left: 0; padding-right: 0; }
   .form-section .form-wrapper { padding-left: 12px; padding-right: 12px; }
 }
+
+/* /veterinary-careers on phones: the application form touched both screen edges (live too). */
+@media (max-width: 767px) {
+  .w-layout-blockcontainer > .w-embed:has(> iframe.gfiframe) { padding-left: 16px; padding-right: 16px; }
+}
