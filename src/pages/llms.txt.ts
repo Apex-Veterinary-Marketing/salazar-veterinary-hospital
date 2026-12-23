@@ -27,9 +27,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     "## Services",
     ...services.map(line),
-    "",
-    "## Latest blog posts",
-    ...posts.map((p) => `- [${p.data.name.trim()}](${url(postHref(p))})${p.data.metaDescription ? `: ${p.data.metaDescription}` : ""}`),
+    ...(posts.length ? ["", "## Latest blog posts", ...posts.map((p) => `- [${p.data.name.trim()}](${url(postHref(p))})${p.data.metaDescription ? `: ${p.data.metaDescription}` : ""}`)] : []),
   ];
   return new Response(lines.join("\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };
